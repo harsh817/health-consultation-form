@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book your FREE Health Consultation with Dietitian Sheena">
+  <meta name="robots" content="index, follow">
+  <title>Free Health Consultation - Dietitian Sheena</title>
+  
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- intlTelInput CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/18.2.1/css/intlTelInput.css">
+  
+  <style>
+    /* Reset and base styles */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: "Poppins", sans-serif;
+      background-color: #f9f9f9;
+      line-height: 1.6;
+    }
+
+    /* Base form styles */
+    #leadCaptureForm {
+      font-family: "Poppins", sans-serif;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Hide all steps by default */
+    #leadCaptureForm .step {
+      display: none;
+    }
+
+    /* Display active step with fadeIn animation */
+    #leadCaptureForm .step.active {
+      display: block;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { 
+        opacity: 0; 
+        transform: translateY(10px);
+      }
+      to { 
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Headings and labels */
+    #leadCaptureForm h2 {
+      color: #a34197;
+      font-weight: 600;
+      margin-bottom: 20px;
+      text-align: left;
+      font-size: 1.5rem;
+    }
+
+    #leadCaptureForm label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 500;
+      color: #333;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    /* Input fields and selects */
+    #leadCaptureForm input[type="text"],
+    #leadCaptureForm input[type="email"],
+    #leadCaptureForm input[type="tel"],
+    #leadCaptureForm select {
+      width: 100%;
+      padding: 12px 14px;
+      margin-top: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      font-family: inherit;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #leadCaptureForm input:focus,
+    #leadCaptureForm select:focus {
+      outline: none;
+      border-color: #a34197;
+      box-shadow: 0 0 0 3px rgba(163, 65, 151, 0.1);
+    }
+
+    /* Button styles */
+    #leadCaptureForm button {
+      margin-top: 20px;
+      padding: 15px 20px;
+      width: 100%;
+      background-color: #a34197;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      font-family: inherit;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    #leadCaptureForm button:hover {
+      background-color: #8d2f80;
+    }
+
+    #leadCaptureForm button:active {
+      transform: scale(0.98);
+    }
+
+    #leadCaptureForm button:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+
+    /* Error message styling */
+    #leadCaptureForm .error {
+      color: #dc3545;
+      font-size: 0.875rem;
+      margin-top: 5px;
+    }
+
+    /* Option label styling */
+    .option-label {
+      font-size: 1rem;
+      padding: 20px 15px;
+      border: 1.5px solid #a34197;
+      border-radius: 12px;
+      display: block;
+      margin-bottom: 10px;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .option-label:hover {
+      background-color: #fdf6ff;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+      }
+
+      #leadCaptureForm {
+        padding: 15px;
+        border-radius: 8px;
+      }
+
+      #leadCaptureForm h2 {
+        font-size: 1.25rem;
+        line-height: 1.4;
+      }
+
+      #leadCaptureForm input[type="text"],
+      #leadCaptureForm input[type="email"],
+      #leadCaptureForm input[type="tel"],
+      #leadCaptureForm select {
+        font-size: 16px; /* Prevents zoom on iOS */
+        padding: 14px 12px;
+      }
+    }
+
+    /* Loading state styles */
+    .loading {
+      cursor: not-allowed !important;
+      background-color: #8d2f80 !important;
+      position: relative;
+    }
+
+    .loading::after {
+      content: "";
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      margin-left: 10px;
+      border: 2px solid #fff;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      vertical-align: middle;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Fix for phone input width with intl-tel-input */
+    .iti {
+      display: block !important;
+      width: 100% !important;
+    }
+
+    .iti--separate-dial-code {
+      width: 100% !important;
+    }
+
+    .iti__selected-flag {
+      min-width: 70px;
+    }
+
+    /* ── RETURNING USER BANNER ── */
+    #returningUserBanner {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #fdf0fc 0%, #f5e6f5 100%);
+      border: 1.5px solid #a34197;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 0.875rem;
+      color: #6b1f67;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    #returningUserBanner.visible {
+      display: flex;
+    }
+
+    #returningUserBanner .banner-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    #returningUserBanner .banner-text {
+      flex: 1;
+      line-height: 1.5;
+    }
+
+    #returningUserBanner .banner-text strong {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #4a1445;
+    }
+
+    #returningUserBanner .banner-clear {
+      background: none;
+      border: none;
+      color: #a34197;
+      font-size: 0.75rem;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0;
+      margin: 0;
+      width: auto;
+      font-family: inherit;
+      font-weight: 500;
+      text-transform: none;
+      flex-shrink: 0;
+      margin-top: 0;
+    }
+
+    #returningUserBanner .banner-clear:hover {
+      color: #6b1f67;
+      background: none;
+    }
+
+    /* Pre-filled field highlight (subtle) */
+    .prefilled {
+      background-color: #fdf6ff !important;
+      border-color: #c97ec5 !important;
+      transition: background-color 0.3s, border-color 0.3s;
+    }
+
+    /* Visually hidden for accessibility */
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Progress indicator */
+    .progress-indicator {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .progress-step {
+      width: 40px;
+      height: 4px;
+      background-color: #ddd;
+      border-radius: 2px;
+      transition: background-color 0.3s ease;
+    }
+
+    .progress-step.active {
+      background-color: #a34197;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <form id="leadCaptureForm" novalidate aria-label="Health Consultation Booking Form">
+      <!-- Progress Indicator -->
+      <div class="progress-indicator" aria-hidden="true">
+        <div class="progress-step active" id="progress1"></div>
+        <div class="progress-step" id="progress2"></div>
+      </div>
+
+      <!-- RETURNING USER BANNER -->
+      <div id="returningUserBanner" role="alert">
+        <span class="banner-icon" aria-hidden="true">👋</span>
+        <div class="banner-text">
+          <strong>Welcome back!</strong>
+          Your details have been pre-filled — just pick a date &amp; time and you're done.
+        </div>
+        <button type="button" class="banner-clear" id="clearDataBtn">Clear</button>
+      </div>
+
+      <!-- STEP 1: Basic details -->
+      <fieldset id="step1" class="step active">
+        <legend class="visually-hidden">Step 1: Personal Information</legend>
+        <h2>Complete the Form for Your FREE Health Consultation! 💪</h2>
+        
+        <label for="name">Your Full Name <span aria-hidden="true">*</span></label>
+        <input 
+          type="text" 
+          id="name" 
+          name="name" 
+          placeholder="Enter your full name" 
+          required 
+          autocomplete="name"
+          aria-required="true"
+        >
+        
+        <label for="email">Your Email <span aria-hidden="true">*</span></label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          placeholder="Enter your email address" 
+          required 
+          autocomplete="email"
+          aria-required="true"
+        >
+        
+        <label for="phone">Your Phone Number <span aria-hidden="true">*</span></label>
+        <input 
+          type="tel" 
+          id="phone" 
+          name="phone" 
+          placeholder="Enter your phone number" 
+          required 
+          autocomplete="tel"
+          aria-required="true"
+        >
+        
+        <button type="button" id="step1NextBtn">Next</button>
+      </fieldset>
+
+      <!-- STEP 2: Additional details and appointment scheduling -->
+      <fieldset id="step2" class="step">
+        <legend class="visually-hidden">Step 2: Health Details and Appointment</legend>
+        <h2>Almost Done! You are Just One Step Away!</h2>
+        
+        <label for="healthConcern">What is your Fitness Goal/Health concern? <span aria-hidden="true">*</span></label>
+        <select id="healthConcern" name="healthConcern" required aria-required="true">
+          <option value="">Please select an option</option>
+          <option value="weight_loss">Weight Loss / Fat Loss</option>
+          <option value="weight_loss_health_pcos">Weight Loss + Manage Health (PCOS/PCOD)</option>
+          <option value="weight_loss_health_thyroid">Weight Loss + Manage Health (Thyroid)</option>
+          <option value="weight_loss_health_diabetes">Weight Loss + Manage Health (Diabetes)</option>
+          <option value="pre_wedding">Pre Wedding Transformation</option>
+          <option value="post_partum">Postpartum Weight Loss</option>
+          <option value="weightloss_ivf">Weightloss for IVF</option>
+          <option value="infertility">Infertility</option>
+          <option value="hormonal_imbalance">Hormonal Imbalance</option>
+        </select>
+        
+        <label for="ageGroup">Please Select your Age Group <span aria-hidden="true">*</span></label>
+        <select id="ageGroup" name="ageGroup" required aria-required="true">
+          <option value="">Please select your Age Group</option>
+          <option value="20-25">20-25</option>
+          <option value="25-30">25-30</option>
+          <option value="30-35">30-35</option>
+          <option value="35-40">35-40</option>
+          <option value="40-50">40-50</option>
+          <option value="Above 50">Above 50</option>
+        </select>
+        
+        <label for="profileType">What best describes you? <span aria-hidden="true">*</span></label>
+        <select id="profileType" name="profileType" required aria-required="true">
+          <option value="">Please select an option</option>
+          <option value="self_employed_entrepreneur">Self Employed &amp; Entrepreneur</option>
+          <option value="working_professional">Working Professional</option>
+          <option value="doctor_lawyer_ca">Doctor/Lawyer/CA</option>
+          <option value="career_break">Career Break (currently)</option>
+          <option value="home_maker">Home maker</option>
+        </select>
+        
+        <label for="investment">What are you willing to invest in your health? <span aria-hidden="true">*</span></label>
+        <select id="investment" name="investment" required aria-required="true">
+          <option value="">Please select an option</option>
+          <option value="I am not serious and only looking for free advise">I am not serious and only looking for free advice</option>
+          <option value="Rs 5000-10000">Rs 5000-10000</option>
+          <option value="Rs 10,000-25000">Rs 10,000-25000</option>
+          <option value="Money is not an issue, I want to be healthy and happy">Money is not an issue, I want to be healthy and happy</option>
+        </select>
+        
+        <div id="appointmentDetails">
+          <label for="dateDropdown">Select a Date for the Consultation <span aria-hidden="true">*</span></label>
+          <select id="dateDropdown" name="appointmentDate" required aria-required="true">
+            <option value="">Select a date</option>
+          </select>
+          
+          <label for="timeDropdown">Select a Time for the Consultation <span aria-hidden="true">*</span></label>
+          <select id="timeDropdown" name="appointmentTime" required aria-required="true">
+            <option value="">Select a time</option>
+          </select>
+        </div>
+
+        <!-- Hidden fields for UTM tracking -->
+        <input type="hidden" id="utm_source" name="utm_source">
+        <input type="hidden" id="utm_medium" name="utm_medium">
+        <input type="hidden" id="utm_campaign" name="utm_campaign">
+        <input type="hidden" id="utm_term" name="utm_term">
+        <input type="hidden" id="utm_content" name="utm_content">
+
+        <!-- First and Last Touch UTM fields -->
+        <input type="hidden" id="first_touch_utm_source" name="first_touch_utm_source">
+        <input type="hidden" id="first_touch_utm_medium" name="first_touch_utm_medium">
+        <input type="hidden" id="first_touch_utm_campaign" name="first_touch_utm_campaign">
+        <input type="hidden" id="first_touch_utm_term" name="first_touch_utm_term">
+        <input type="hidden" id="first_touch_utm_content" name="first_touch_utm_content">
+
+        <input type="hidden" id="last_touch_utm_source" name="last_touch_utm_source">
+        <input type="hidden" id="last_touch_utm_medium" name="last_touch_utm_medium">
+        <input type="hidden" id="last_touch_utm_campaign" name="last_touch_utm_campaign">
+        <input type="hidden" id="last_touch_utm_term" name="last_touch_utm_term">
+        <input type="hidden" id="last_touch_utm_content" name="last_touch_utm_content">
+
+        <input type="hidden" id="first_touch_timestamp" name="first_touch_timestamp">
+        <input type="hidden" id="last_touch_timestamp" name="last_touch_timestamp">
+        <input type="hidden" id="journey_duration" name="journey_duration">
+
+        <!-- Additional tracking fields -->
+        <input type="hidden" id="fbclid" name="fbclid">
+        <input type="hidden" id="device_type" name="device_type">
+        <input type="hidden" id="operating_system" name="operating_system">
+        <input type="hidden" id="browser_name" name="browser_name">
+        <input type="hidden" id="browser_version" name="browser_version">
+        <input type="hidden" id="screen_resolution" name="screen_resolution">
+        <input type="hidden" id="viewport_size" name="viewport_size">
+        <input type="hidden" id="is_mobile" name="is_mobile">
+        <input type="hidden" id="is_touch_enabled" name="is_touch_enabled">
+        <input type="hidden" id="ipAddress" name="ipAddress">
+        <input type="hidden" id="city" name="city">
+        <input type="hidden" id="state" name="state">
+        <input type="hidden" id="formUrl" name="formUrl">
+        <input type="hidden" id="submissionTime" name="submissionTime">
+        <input type="hidden" id="countryName" name="countryName">
+        <input type="hidden" id="countryCode" name="countryCode">
+        <input type="hidden" id="mobileNumber" name="mobileNumber">
+        <input type="hidden" id="page_visits" name="page_visits">
+        <input type="hidden" id="time_on_page" name="time_on_page">
+        <input type="hidden" id="appointmentDay" name="appointmentDay">
+        <input type="hidden" id="shiftSlot" name="Shift Slot">
+
+        <button type="button" id="submitButton">Book my Consultation</button>
+      </fieldset>
+    </form>
+  </main>
+
+  <!-- intlTelInput JS - loaded before main script -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/18.2.1/js/intlTelInput.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/18.2.1/js/utils.js"></script>
+  
+  <script>
+    /**
+     * Lead Capture Form - Main Application
+     * Handles multi-step form, validation, UTM tracking, and webhook submissions
+     */
+    (function() {
+      'use strict';
+
+      // ─────────────────────────────────────────────
+      // CONSTANTS & CONFIGURATION
+      // ─────────────────────────────────────────────
+      const CONFIG = {
+        storageKey: 'lcf_previous_submission',
+        webhookURL: 'https://hook.integrator.boost.space/iclsbxp8hhygeccjaohm7jocaetbl38d',
+        incompleteWebhookURL: 'https://hook.integrator.boost.space/17474q6u5ph9j7utc6qnlree0hywrp41',
+        redirectURLs: {
+          yes: 'https://consultation.dietitiansheena.com/booked-thank-you-5679-yes',
+          no: 'https://consultation.dietitiansheena.com/booked-thank-you-5679-no'
+        },
+        inactivityTimeLimit: 3 * 60 * 1000, // 3 minutes
+        dayVisibility: { 'Day 0': true, 'Day 1': true, 'Day 2': false, 'Day 3': false },
+        dayOfWeekControl: {
+          'Sunday': true,
+          'Monday': true,
+          'Tuesday': true,
+          'Wednesday': false,
+          'Thursday': true,
+          'Friday': true,
+          'Saturday': true
+        }
+      };
+
+      // ─────────────────────────────────────────────
+      // STATE
+      // ─────────────────────────────────────────────
+      let pageLoadTime = Date.now();
+      let iti = null;
+      let isSubmitting = false;
+      let isReturningUser = false;
+      let userHasInteracted = false;
+      let inactivityTimer = null;
+
+      // ─────────────────────────────────────────────
+      // DOM ELEMENTS
+      // ─────────────────────────────────────────────
+      const elements = {};
+
+      function cacheElements() {
+        elements.form = document.getElementById('leadCaptureForm');
+        elements.step1 = document.getElementById('step1');
+        elements.step2 = document.getElementById('step2');
+        elements.progress1 = document.getElementById('progress1');
+        elements.progress2 = document.getElementById('progress2');
+        elements.submitButton = document.getElementById('submitButton');
+        elements.step1NextBtn = document.getElementById('step1NextBtn');
+        elements.clearDataBtn = document.getElementById('clearDataBtn');
+        elements.phoneInput = document.getElementById('phone');
+        elements.dateDropdown = document.getElementById('dateDropdown');
+        elements.timeDropdown = document.getElementById('timeDropdown');
+        elements.returningBanner = document.getElementById('returningUserBanner');
+      }
+
+      // ─────────────────────────────────────────────
+      // UTILITY FUNCTIONS
+      // ─────────────────────────────────────────────
+      function getISTDate() {
+        const now = new Date();
+        const utcTime = now.getTime() + now.getTimezoneOffset() * 60000;
+        return new Date(utcTime + 19800000); // IST offset
+      }
+
+      function formatDateTime(date) {
+        const pad = n => n.toString().padStart(2, '0');
+        return `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+      }
+
+      function getOrdinal(n) {
+        const s = ['th', 'st', 'nd', 'rd'];
+        const v = n % 100;
+        return n + (s[(v - 20) % 10] || s[v] || s[0]);
+      }
+
+      function getCountryFromLocale() {
+        try {
+          const locale = navigator.language || navigator.languages[0];
+          const countryCode = locale.split('-')[1];
+          return countryCode ? countryCode.toLowerCase() : 'in';
+        } catch (e) {
+          return 'in';
+        }
+      }
+
+      // Cookie utilities
+      function setCookie(name, value, days) {
+        let expires = '';
+        if (days) {
+          const d = new Date();
+          d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000));
+          expires = '; expires=' + d.toUTCString();
+        }
+        document.cookie = name + '=' + encodeURIComponent(value || '') + expires + '; path=/; SameSite=Lax';
+      }
+
+      function getCookie(name) {
+        const nameEQ = name + '=';
+        const ca = document.cookie.split(';');
+        for (let i = 0; i < ca.length; i++) {
+          let c = ca[i].trim();
+          if (c.indexOf(nameEQ) === 0) {
+            return decodeURIComponent(c.substring(nameEQ.length));
+          }
+        }
+        return null;
+      }
+
+      // Safe element value setter
+      function setElementValue(id, value) {
+        const el = document.getElementById(id);
+        if (el) el.value = value;
+      }
+
+      function getElementValue(id) {
+        const el = document.getElementById(id);
+        return el ? el.value : '';
+      }
+
+      // ─────────────────────────────────────────────
+      // STORAGE (Returning User)
+      // ─────────────────────────────────────────────
+      function saveSubmissionToStorage() {
+        try {
+          const countryIso2 = (iti && iti.getSelectedCountryData().iso2) || 'in';
+          let phoneNational = '';
+          
+          if (iti && typeof intlTelInputUtils !== 'undefined') {
+            phoneNational = iti.getNumber(intlTelInputUtils.numberFormat.NATIONAL).replace(/\D/g, '');
+            if (countryIso2 === 'in' && phoneNational.startsWith('0')) {
+              phoneNational = phoneNational.substring(1);
+            }
+          } else {
+            phoneNational = elements.phoneInput.value.trim();
+          }
+
+          const data = {
+            name: getElementValue('name').trim(),
+            email: getElementValue('email').trim(),
+            phoneNational: phoneNational,
+            phoneCountryIso2: countryIso2,
+            healthConcern: getElementValue('healthConcern'),
+            ageGroup: getElementValue('ageGroup'),
+            profileType: getElementValue('profileType'),
+            investment: getElementValue('investment')
+          };
+
+          localStorage.setItem(CONFIG.storageKey, JSON.stringify(data));
+        } catch (e) {
+          console.warn('Could not save to localStorage:', e);
+        }
+      }
+
+      function loadPreviousSubmission() {
+        try {
+          const raw = localStorage.getItem(CONFIG.storageKey);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function clearSavedData() {
+        try {
+          localStorage.removeItem(CONFIG.storageKey);
+        } catch (e) {
+          // Silent fail
+        }
+        
+        elements.returningBanner.classList.remove('visible');
+        document.querySelectorAll('.prefilled').forEach(el => el.classList.remove('prefilled'));
+        
+        ['healthConcern', 'ageGroup', 'profileType', 'investment'].forEach(id => {
+          setElementValue(id, '');
+        });
+        
+        isReturningUser = false;
+      }
+
+      function applyPreviousSubmission(data) {
+        if (!data) return;
+
+        const highlight = id => {
+          const el = document.getElementById(id);
+          if (el && el.value) el.classList.add('prefilled');
+        };
+
+        // Step 1 fields
+        if (data.name) {
+          setElementValue('name', data.name);
+          highlight('name');
+        }
+        if (data.email) {
+          setElementValue('email', data.email);
+          highlight('email');
+        }
+
+        // Phone field
+        if (data.phoneCountryIso2 && iti) {
+          iti.setCountry(data.phoneCountryIso2);
+        }
+        if (data.phoneNational) {
+          setTimeout(() => {
+            elements.phoneInput.value = data.phoneNational;
+            elements.phoneInput.classList.add('prefilled');
+          }, 150);
+        }
+
+        // Step 2 selects
+        const step2Selects = {
+          healthConcern: data.healthConcern,
+          ageGroup: data.ageGroup,
+          profileType: data.profileType,
+          investment: data.investment
+        };
+        
+        Object.entries(step2Selects).forEach(([id, val]) => {
+          if (val) {
+            setElementValue(id, val);
+            highlight(id);
+          }
+        });
+
+        elements.returningBanner.classList.add('visible');
+      }
+
+      // ─────────────────────────────────────────────
+      // DEVICE & PAGE INFO
+      // ─────────────────────────────────────────────
+      function updatePageVisits() {
+        let visits = parseInt(getCookie('page_visits'), 10) || 0;
+        visits++;
+        setCookie('page_visits', visits, 365);
+        setElementValue('page_visits', visits);
+      }
+
+      function updateTimeOnPage() {
+        const timeSpent = Math.round((Date.now() - pageLoadTime) / 1000);
+        setElementValue('time_on_page', timeSpent);
+      }
+
+      function getDeviceInfo() {
+        const ua = navigator.userAgent;
+        let deviceType = 'Desktop';
+        let os = 'Unknown';
+        let browser = 'Unknown';
+        let browserVersion = 'Unknown';
+
+        // Device type detection
+        if (/tablet|ipad|playbook|silk/i.test(ua)) {
+          deviceType = 'Tablet';
+        } else if (/mobile|iphone|ipod|android|blackberry|opera|mini|windows\sce|palm|smartphone|iemobile/i.test(ua)) {
+          deviceType = 'Mobile';
+        }
+
+        // OS detection
+        const osPatterns = [
+          [/Windows NT 10/i, 'Windows 10'],
+          [/Windows NT 6\.3/i, 'Windows 8.1'],
+          [/Windows NT 6\.2/i, 'Windows 8'],
+          [/Windows NT 6\.1/i, 'Windows 7'],
+          [/Mac OS X ([0-9_]+)/i, match => 'macOS ' + (match[1] || '').replace(/_/g, '.')],
+          [/Android ([0-9.]+)/i, match => 'Android ' + (match[1] || '')],
+          [/iPhone.*OS ([0-9_]+)/i, match => 'iOS ' + (match[1] || '').replace(/_/g, '.')],
+          [/iPad.*OS ([0-9_]+)/i, match => 'iPadOS ' + (match[1] || '').replace(/_/g, '.')],
+          [/Linux/i, 'Linux']
+        ];
+
+        for (const [pattern, result] of osPatterns) {
+          const match = ua.match(pattern);
+          if (match) {
+            os = typeof result === 'function' ? result(match) : result;
+            break;
+          }
+        }
+
+        // Browser detection
+        const browserPatterns = [
+          [/Edg\/([0-9.]+)/i, 'Microsoft Edge'],
+          [/Chrome\/([0-9.]+)/i, 'Google Chrome'],
+          [/Firefox\/([0-9.]+)/i, 'Mozilla Firefox'],
+          [/Safari\/([0-9.]+)/i, 'Safari'],
+          [/(Opera|OPR)\/([0-9.]+)/i, 'Opera']
+        ];
+
+        for (const [pattern, name] of browserPatterns) {
+          const match = ua.match(pattern);
+          if (match) {
+            browser = name;
+            browserVersion = match[1] || match[2] || 'Unknown';
+            break;
+          }
+        }
+
+        const screenRes = `${screen.width}x${screen.height}`;
+        const viewportSize = `${window.innerWidth}x${window.innerHeight}`;
+        const isMobile = deviceType === 'Mobile';
+        const isTouchEnabled = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+
+        setElementValue('device_type', deviceType);
+        setElementValue('operating_system', os);
+        setElementValue('browser_name', browser);
+        setElementValue('browser_version', browserVersion);
+        setElementValue('screen_resolution', screenRes);
+        setElementValue('viewport_size', viewportSize);
+        setElementValue('is_mobile', isMobile);
+        setElementValue('is_touch_enabled', isTouchEnabled);
+      }
+
+      // ─────────────────────────────────────────────
+      // UTM TRACKING
+      // ─────────────────────────────────────────────
+      function initializeUTMTracking() {
+        const params = new URLSearchParams(window.location.search);
+        const utmParams = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+        const currentValues = {};
+        
+        utmParams.forEach(param => {
+          currentValues[param] = params.get(param) || '';
+        });
+        
+        const fbclid = params.get('fbclid') || '';
+        const currentTimestamp = formatDateTime(new Date());
+
+        let utmData = {};
+        try {
+          const ck = getCookie('utmData');
+          if (ck) utmData = JSON.parse(ck);
+        } catch (e) {
+          utmData = {};
+        }
+
+        if (!utmData.first_touch_timestamp) {
+          // First visit
+          utmData.first_touch_timestamp = currentTimestamp;
+          utmData.last_touch_timestamp = currentTimestamp;
+          
+          utmParams.forEach(param => {
+            utmData[param] = [currentValues[param], currentValues[param]];
+          });
+        } else {
+          // Return visit
+          utmData.last_touch_timestamp = currentTimestamp;
+          
+          utmParams.forEach(param => {
+            if (utmData[param]) {
+              utmData[param][1] = currentValues[param];
+            }
+          });
+        }
+
+        // Calculate journey duration
+        if (utmData.first_touch_timestamp && utmData.last_touch_timestamp) {
+          const parseTS = ts => {
+            const [datePart, timePart] = ts.split(' ');
+            const [day, month, year] = datePart.split('/').map(Number);
+            const [hours, minutes, seconds] = timePart.split(':').map(Number);
+            return new Date(year, month - 1, day, hours, minutes, seconds);
+          };
+
+          const firstTS = parseTS(utmData.first_touch_timestamp);
+          const lastTS = parseTS(utmData.last_touch_timestamp);
+          const diff = lastTS - firstTS;
+          
+          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+          const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+          
+          utmData.journey_duration = `${days} days ${hours} hours ${minutes} minutes`;
+        }
+
+        setCookie('utmData', JSON.stringify(utmData), 90);
+
+        // Set form values
+        utmParams.forEach(param => {
+          setElementValue(param, JSON.stringify(utmData[param] || []));
+          setElementValue('first_touch_' + param, (utmData[param] && utmData[param][0]) || '');
+          setElementValue('last_touch_' + param, (utmData[param] && utmData[param][1]) || '');
+        });
+
+        setElementValue('first_touch_timestamp', utmData.first_touch_timestamp || '');
+        setElementValue('last_touch_timestamp', utmData.last_touch_timestamp || '');
+        setElementValue('journey_duration', utmData.journey_duration || '');
+        setElementValue('fbclid', fbclid);
+      }
+
+      // ─────────────────────────────────────────────
+      // IP & LOCATION
+      // ─────────────────────────────────────────────
+      function fetchIPInfo() {
+        fetch('https://ipapi.co/json/')
+          .then(r => r.json())
+          .then(data => {
+            setElementValue('ipAddress', data.ip || '');
+            setElementValue('city', data.city || '');
+            setElementValue('state', data.region || '');
+            
+            if (data.city) {
+              setCookie('spw_city', data.city, 1);
+            }
+          })
+          .catch(err => console.warn('IP fetch error:', err));
+      }
+
+      // ─────────────────────────────────────────────
+      // PHONE INPUT (intl-tel-input)
+      // ─────────────────────────────────────────────
+      function initPhoneInput() {
+        try {
+          iti = window.intlTelInput(elements.phoneInput, {
+            separateDialCode: true,
+            initialCountry: 'auto',
+            geoIpLookup: function(callback) {
+              Promise.race([
+                fetch('https://ipinfo.io/json').then(r => r.json()),
+                fetch('https://ipapi.co/json/').then(r => r.json())
+              ])
+              .then(data => callback((data.country || getCountryFromLocale()).toLowerCase()))
+              .catch(() => callback(getCountryFromLocale()));
+            },
+            utilsScript: 'https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/18.2.1/js/utils.js'
+          });
+
+          // Fallback
+          setTimeout(() => {
+            if (iti && !iti.getSelectedCountryData().iso2) {
+              iti.setCountry(getCountryFromLocale());
+            }
+          }, 1000);
+        } catch (e) {
+          console.error('Phone input init error:', e);
+        }
+      }
+
+      // ─────────────────────────────────────────────
+      // VALIDATION
+      // ─────────────────────────────────────────────
+      function validateEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email) ? '' : 'Please enter a valid email address.\n';
+      }
+
+      function validatePhoneNumber(phone) {
+        if (!phone) return 'Phone number is required.\n';
+        
+        if (iti && !iti.isValidNumber()) {
+          return 'Please enter a valid phone number.\n';
+        }
+        
+        if (iti) {
+          const countryData = iti.getSelectedCountryData();
+          let number = iti.getNumber(intlTelInputUtils.numberFormat.NATIONAL).replace(/\D/g, '');
+          
+          if (countryData.iso2 === 'in' && number.startsWith('0')) {
+            number = number.substring(1);
+          }
+          
+          if (countryData.iso2 === 'in' && number.length !== 10) {
+            return 'Indian phone numbers must be 10 digits.\n';
+          }
+        }
+        
+        return '';
+      }
+
+      function validateStep1() {
+        const name = getElementValue('name').trim();
+        const email = getElementValue('email').trim();
+        const phone = elements.phoneInput.value.trim();
+        let errors = '';
+
+        if (!name || !/^[A-Za-z\s]+$/.test(name)) {
+          errors += 'Please enter a valid name (letters only).\n';
+        }
+        
+        errors += validateEmail(email);
+        errors += validatePhoneNumber(phone);
+
+        if (errors) {
+          alert(errors);
+          return false;
+        }
+
+        // Move to step 2
+        elements.step1.classList.remove('active');
+        elements.step2.classList.add('active');
+        elements.progress1.classList.remove('active');
+        elements.progress2.classList.add('active');
+        
+        populateDateDropdown();
+        onUserInteraction();
+        
+        // Focus first element in step 2
+        document.getElementById('healthConcern').focus();
+        
+        return true;
+      }
+
+      function validateStep2() {
+        const requiredFields = ['healthConcern', 'ageGroup', 'profileType', 'investment', 'dateDropdown', 'timeDropdown'];
+        const missingFields = requiredFields.filter(id => !getElementValue(id));
+        
+        if (missingFields.length > 0) {
+          alert('Please fill all required fields.');
+          document.getElementById(missingFields[0]).focus();
+          return false;
+        }
+        
+        return true;
+      }
+
+      // ─────────────────────────────────────────────
+      // DATE/TIME DROPDOWNS
+      // ─────────────────────────────────────────────
+      function populateDateDropdown() {
+        const now = getISTDate();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        
+        elements.dateDropdown.innerHTML = '<option value="">Select a date</option>';
+
+        const slotsNeeded = Object.values(CONFIG.dayVisibility).filter(v => v).length;
+        const allowedDates = [];
+        let offset = 0;
+
+        // Skip today if it's past 6:59 PM
+        const currentMinutes = now.getHours() * 60 + now.getMinutes();
+        if (currentMinutes >= (18 * 60 + 59)) offset = 1;
+
+        while (allowedDates.length < slotsNeeded && offset <= 14) {
+          const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
+          const weekday = date.toLocaleDateString('en-US', { weekday: 'long' });
+          
+          if (CONFIG.dayOfWeekControl[weekday]) {
+            allowedDates.push(date);
+          }
+          offset++;
+        }
+
+        allowedDates.forEach(date => {
+          const diff = Math.floor((date - today) / (1000 * 60 * 60 * 24));
+          const relative = diff === 0 ? ' (Today)' : diff === 1 ? ' (Tomorrow)' : '';
+          const weekday = date.toLocaleDateString('en-US', { weekday: 'long' });
+          const displayText = `${getOrdinal(date.getDate())} ${date.toLocaleDateString('en-GB', { month: 'long' })}, ${weekday}${relative}`;
+          const value = `${String(date.getDate()).padStart(2, '0')}/${String(date.getMonth() + 1).padStart(2, '0')}/${date.getFullYear()}`;
+          
+          elements.dateDropdown.add(new Option(displayText, value));
+        });
+      }
+
+      function populateTimeDropdown() {
+        elements.timeDropdown.innerHTML = '<option value="">Select a time</option>';
+        
+        const selectedDate = elements.dateDropdown.value;
+        if (!selectedDate) return;
+
+        const [day, month, year] = selectedDate.split('/').map(Number);
+        const selectedDateObj = new Date(year, month - 1, day);
+        const now = getISTDate();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+        const dayOfWeek = selectedDateObj.toLocaleDateString('en-US', { weekday: 'long' });
+        setElementValue('appointmentDay', dayOfWeek);
+
+        let startMinutes = 9 * 60; // 9 AM
+        const endMinutes = 20 * 60; // 8 PM
+
+        // If today, start from current time + 1 hour
+        if (selectedDateObj.toDateString() === today.toDateString()) {
+          const currentMinutes = now.getHours() * 60 + now.getMinutes() + 60;
+          startMinutes = Math.max(startMinutes, Math.ceil(currentMinutes / 30) * 30);
+        }
+
+        const usedTimes = new Set();
+        
+        for (let minutes = startMinutes; minutes <= endMinutes; minutes += 30) {
+          const hours = Math.floor(minutes / 60);
+          const mins = minutes % 60;
+          const displayHours = hours % 12 === 0 ? 12 : hours % 12;
+          const ampm = hours >= 12 ? 'PM' : 'AM';
+          const minStr = mins === 0 ? '00' : '30';
+          const timeLabel = `${displayHours}:${minStr} ${ampm}`;
+          
+          if (usedTimes.has(timeLabel)) continue;
+          usedTimes.add(timeLabel);
+          
+          const timeValue = `${hours}:${minStr}`;
+          elements.timeDropdown.add(new Option(timeLabel, timeValue));
+        }
+      }
+
+      // ─────────────────────────────────────────────
+      // FORM DATA & WEBHOOKS
+      // ─────────────────────────────────────────────
+      function createCompleteFormData(form) {
+        const formData = new FormData();
+        const currentFormData = new FormData(form);
+
+        const allFields = [
+          'name', 'email', 'phone', 'healthConcern', 'ageGroup', 'profileType', 'investment',
+          'appointmentDate', 'appointmentTime', 'appointmentDay',
+          'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
+          'first_touch_utm_source', 'first_touch_utm_medium', 'first_touch_utm_campaign',
+          'first_touch_utm_term', 'first_touch_utm_content',
+          'last_touch_utm_source', 'last_touch_utm_medium', 'last_touch_utm_campaign',
+          'last_touch_utm_term', 'last_touch_utm_content',
+          'first_touch_timestamp', 'last_touch_timestamp', 'journey_duration',
+          'fbclid', 'device_type', 'operating_system', 'browser_name',
+          'browser_version', 'screen_resolution', 'viewport_size',
+          'is_mobile', 'is_touch_enabled', 'ipAddress', 'city', 'state',
+          'formUrl', 'submissionTime', 'countryName', 'countryCode',
+          'mobileNumber', 'page_visits', 'time_on_page', 'Shift Slot'
+        ];
+
+        allFields.forEach(key => {
+          const value = currentFormData.get(key) || getElementValue(key) || '';
+          formData.set(key, value);
+        });
+
+        return formData;
+      }
+
+      function sendWebhook(formData, url, attempt = 1) {
+        const maxAttempts = 3;
+        const delay = Math.pow(2, attempt - 1) * 1000;
+
+        return fetch(url, { method: 'POST', body: formData })
+          .then(response => {
+            if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
+            return response.text().then(text => {
+              try { return text ? JSON.parse(text) : {}; }
+              catch (e) { return {}; }
+            });
+          })
+          .catch(error => {
+            console.error(`Webhook attempt ${attempt} failed:`, error);
+            if (attempt < maxAttempts) {
+              return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                  sendWebhook(formData, url, attempt + 1).then(resolve).catch(reject);
+                }, delay);
+              });
+            }
+            throw error;
+          });
+      }
+
+      // ─────────────────────────────────────────────
+      // INACTIVITY HANDLING
+      // ─────────────────────────────────────────────
+      function fireIncompleteWebhook() {
+        if (isReturningUser && !userHasInteracted) return;
+        
+        updateTimeOnPage();
+        const formData = createCompleteFormData(elements.form);
+        
+        sendWebhook(formData, CONFIG.incompleteWebhookURL)
+          .then(() => console.log('Incomplete lead submitted'))
+          .catch(error => console.error('Incomplete lead submission failed:', error));
+      }
+
+      function startInactivityTimer() {
+        inactivityTimer = setTimeout(fireIncompleteWebhook, CONFIG.inactivityTimeLimit);
+      }
+
+      function resetInactivityTimer() {
+        clearTimeout(inactivityTimer);
+        startInactivityTimer();
+      }
+
+      function onUserInteraction() {
+        if (!userHasInteracted) {
+          userHasInteracted = true;
+        }
+        resetInactivityTimer();
+      }
+
+      // ─────────────────────────────────────────────
+      // FORM SUBMISSION
+      // ─────────────────────────────────────────────
+      function submitStep2() {
+        if (isSubmitting) return;
+        if (!validateStep2()) return;
+
+        isSubmitting = true;
+        elements.submitButton.disabled = true;
+        elements.submitButton.classList.add('loading');
+        elements.submitButton.textContent = 'Confirming your consultation...';
+
+        updateTimeOnPage();
+        const formData = createCompleteFormData(elements.form);
+
+        // Get readable text for health concern and profile type
+        const healthConcernSelect = document.getElementById('healthConcern');
+        const profileTypeSelect = document.getElementById('profileType');
+        
+        formData.set('healthConcern', healthConcernSelect.selectedOptions[0].textContent.trim());
+        formData.set('profileType', profileTypeSelect.selectedOptions[0].textContent.trim());
+
+        // Set shift slot based on time
+        const selectedTime = elements.timeDropdown.value;
+        let shiftValue = '';
+        
+        if (selectedTime) {
+          const selHour = parseInt(selectedTime.split(':')[0], 10);
+          if (!isNaN(selHour) && selHour >= 18) {
+            shiftValue = 'After 6PM';
+          }
+        }
+        
+        setElementValue('shiftSlot', shiftValue);
+        formData.set('Shift Slot', shiftValue);
+
+        // Set country info
+        if (iti) {
+          const countryData = iti.getSelectedCountryData();
+          formData.set('countryName', countryData.name || '');
+          formData.set('countryCode', countryData.dialCode || '');
+          
+          let mobileNumber = iti.getNumber(intlTelInputUtils.numberFormat.NATIONAL).replace(/\D/g, '');
+          if (countryData.iso2 === 'in' && mobileNumber.startsWith('0')) {
+            mobileNumber = mobileNumber.substring(1);
+          }
+          formData.set('mobileNumber', mobileNumber);
+        }
+
+        formData.set('submissionTime', formatDateTime(new Date()));
+
+        // Save for returning user
+        saveSubmissionToStorage();
+
+        sendWebhook(formData, CONFIG.webhookURL)
+          .then(() => {
+            const investment = getElementValue('investment');
+            const profileType = getElementValue('profileType');
+            const isMQL = investment === 'I am not serious and only looking for free advise' 
+                       || profileType === 'career_break';
+            
+            clearTimeout(inactivityTimer);
+            window.location.href = isMQL ? CONFIG.redirectURLs.no : CONFIG.redirectURLs.yes;
+          })
+          .catch(error => {
+            console.error('Submission failed:', error);
+            alert('Submission failed. Please try again.');
+            
+            isSubmitting = false;
+            elements.submitButton.disabled = false;
+            elements.submitButton.classList.remove('loading');
+            elements.submitButton.textContent = 'Book my Consultation';
+          });
+      }
+
+      // ─────────────────────────────────────────────
+      // EVENT LISTENERS & INITIALIZATION
+      // ─────────────────────────────────────────────
+      function attachEventListeners() {
+        elements.step1NextBtn.addEventListener('click', validateStep1);
+        elements.submitButton.addEventListener('click', submitStep2);
+        elements.clearDataBtn.addEventListener('click', clearSavedData);
+        elements.dateDropdown.addEventListener('change', populateTimeDropdown);
+
+        // User interaction tracking
+        ['input', 'change', 'click', 'keypress'].forEach(event => {
+          elements.form.addEventListener(event, onUserInteraction);
+        });
+      }
+
+      function init() {
+        cacheElements();
+        
+        try {
+          initializeUTMTracking();
+          getDeviceInfo();
+          updatePageVisits();
+          setElementValue('formUrl', window.location.href);
+        } catch (e) {
+          console.error('Initialization error:', e);
+        }
+
+        fetchIPInfo();
+        initPhoneInput();
+        attachEventListeners();
+        startInactivityTimer();
+
+        // Handle returning user
+        const previousData = loadPreviousSubmission();
+        if (previousData) {
+          isReturningUser = true;
+          setTimeout(() => applyPreviousSubmission(previousData), 1600);
+        }
+
+        // Update time on page periodically
+        setInterval(updateTimeOnPage, 5000);
+      }
+
+      // Start when DOM is ready
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+
+  <!-- Social Proof Widget -->
+  <script>
+    /**
+     * Social Proof Widget
+     * Displays notifications of recent bookings
+     */
+    (function() {
+      'use strict';
+
+      class SocialProofWidget {
+        constructor(config = {}) {
+          this.config = {
+            names: config.names || [
+              'Ananya', 'Anjali', 'Anushka', 'Aisha', 'Bhavya', 'Deepa', 'Deepika', 'Divya',
+              'Gauri', 'Isha', 'Ishita', 'Jyoti', 'Kavita', 'Kavya', 'Kirti', 'Komal',
+              'Kritika', 'Lakshmi', 'Madhuri', 'Manasi', 'Meera', 'Megha', 'Mitali', 'Monika',
+              'Nandini', 'Neha', 'Nisha', 'Poonam', 'Pooja', 'Prachi', 'Pranali', 'Priya',
+              'Radha', 'Rashmi', 'Rekha', 'Riddhi', 'Ritu', 'Riya', 'Rohini', 'Sakshi',
+              'Saloni', 'Sangeeta', 'Sanika', 'Sapna', 'Seema', 'Shraddha', 'Shruti', 'Simran',
+              'Sneha', 'Sonam', 'Suman', 'Sunita', 'Swati', 'Tanvi', 'Taruna', 'Usha',
+              'Varsha', 'Vidya', 'Vinita', 'Vrinda', 'Shalini', 'Shweta', 'Payal', 'Pallavi',
+              'Namrata', 'Nidhi', 'Nupur', 'Archana', 'Alka', 'Amisha', 'Arti', 'Ashwini'
+            ],
+            displayDuration: config.displayDuration || 5000,
+            hideDuration: config.hideDuration || 400,
+            cyclePause: config.cyclePause || 5000,
+            respectMotionPreference: config.respectMotionPreference !== false
+          };
+
+          this.timeoutIds = new Set();
+          this.isDestroyed = false;
+          this.isPaused = false;
+          this.container = null;
+          this.shadowRoot = null;
+          this.widget = null;
+
+          this.init();
+        }
+
+        init() {
+          try {
+            this.createContainer();
+            this.attachShadowDOM();
+            this.injectStyles();
+            this.createHTML();
+            this.attachEventListeners();
+            this.startCycle();
+          } catch (error) {
+            console.warn('SocialProofWidget: Failed to initialize', error);
+            this.destroy();
+          }
+        }
+
+        createContainer() {
+          if (!document.body) throw new Error('document.body not available');
+          
+          this.container = document.createElement('div');
+          this.container.setAttribute('data-spw-widget', 'true');
+          this.container.setAttribute('aria-live', 'polite');
+          this.container.setAttribute('aria-atomic', 'true');
+          document.body.appendChild(this.container);
+        }
+
+        attachShadowDOM() {
+          try {
+            this.shadowRoot = this.container.attachShadow({ mode: 'closed' });
+          } catch (e) {
+            this.shadowRoot = this.container.attachShadow({ mode: 'open' });
+          }
+        }
+
+        injectStyles() {
+          const reducedMotion = this.config.respectMotionPreference &&
+            window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+          const transition = reducedMotion ? 'none' : 
+            'opacity 0.28s cubic-bezier(0.4,0,0.2,1), transform 0.28s cubic-bezier(0.4,0,0.2,1)';
+
+          const style = document.createElement('style');
+          style.textContent = `
+            :host {
+              all: initial;
+              contain: layout style paint;
+              font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            }
+
+            .spw-widget {
+              position: fixed;
+              bottom: 30px;
+              left: 30px;
+              z-index: 2147483647;
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              padding: 12px 16px 12px 12px;
+              border-radius: 16px;
+              max-width: 300px;
+              min-width: 240px;
+              background: rgba(255, 255, 255, 0.92);
+              backdrop-filter: blur(14px) saturate(1.6);
+              border: 1px solid rgba(255, 255, 255, 0.88);
+              box-shadow: 0 8px 32px rgba(36, 0, 70, 0.13), 0 1px 4px rgba(0, 0, 0, 0.06);
+              opacity: 0;
+              visibility: hidden;
+              transform: translateY(14px) scale(0.97);
+              transition: ${transition};
+              cursor: default;
+              user-select: none;
+            }
+
+            .spw-widget.spw-show {
+              opacity: 1;
+              visibility: visible;
+              transform: translateY(0) scale(1);
+            }
+
+            .spw-widget.spw-hiding {
+              opacity: 0;
+              visibility: hidden;
+              transform: translateY(8px) scale(0.98);
+            }
+
+            .spw-icon-box {
+              flex-shrink: 0;
+              width: 40px;
+              height: 40px;
+              border-radius: 11px;
+              background: linear-gradient(135deg, #a34197 0%, #6b1f67 100%);
+              box-shadow: 0 3px 10px rgba(163, 65, 151, 0.32);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 18px;
+            }
+
+            .spw-body {
+              display: flex;
+              flex-direction: column;
+              gap: 3px;
+              min-width: 0;
+            }
+
+            .spw-headline {
+              font-size: 13px;
+              font-weight: 600;
+              color: #1a1a2e;
+              line-height: 1.35;
+              white-space: nowrap;
+              overflow: hidden;
+              text-overflow: ellipsis;
+            }
+
+            .spw-name, .spw-city { color: #6b1f67; font-weight: 700; }
+
+            .spw-subline {
+              font-size: 11.5px;
+              color: #888;
+              font-weight: 400;
+            }
+
+            .spw-time { color: #a34197; font-weight: 600; }
+
+            @media (max-width: 768px) {
+              .spw-widget {
+                bottom: auto;
+                top: 12px;
+                left: 12px;
+                right: 12px;
+                width: auto;
+                max-width: none;
+                border-radius: 20px;
+                padding: 10px 14px;
+                gap: 10px;
+              }
+
+              .spw-icon-box {
+                width: 32px;
+                height: 32px;
+                font-size: 15px;
+              }
+
+              .spw-headline { font-size: 11.5px; }
+              .spw-subline { font-size: 11px; }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+              .spw-widget { transition: none !important; }
+            }
+          `;
+
+          this.shadowRoot.appendChild(style);
+        }
+
+        createHTML() {
+          const widget = document.createElement('div');
+          widget.className = 'spw-widget';
+          widget.setAttribute('role', 'status');
+          widget.innerHTML = `
+            <div class="spw-icon-box" aria-hidden="true">📅</div>
+            <div class="spw-body">
+              <div class="spw-headline">
+                <span class="spw-name"></span> from <span class="spw-city"></span>
+              </div>
+              <div class="spw-subline">booked a consultation · <span class="spw-time"></span> ago</div>
+            </div>
+          `;
+
+          this.shadowRoot.appendChild(widget);
+          this.widget = widget;
+          this.nameElement = widget.querySelector('.spw-name');
+          this.cityElement = widget.querySelector('.spw-city');
+          this.timeElement = widget.querySelector('.spw-time');
+        }
+
+        attachEventListeners() {
+          this.widget.addEventListener('mouseenter', () => this.pauseCycle());
+          this.widget.addEventListener('mouseleave', () => this.resumeCycle());
+          
+          document.addEventListener('visibilitychange', () => {
+            document.hidden ? this.pauseCycle() : this.resumeCycle();
+          });
+        }
+
+        getCityFromCookie() {
+          try {
+            const match = document.cookie.split(';').map(c => c.trim()).find(c => c.startsWith('spw_city='));
+            return match ? decodeURIComponent(match.slice(9)).trim() : '';
+          } catch (e) {
+            return '';
+          }
+        }
+
+        getRandomName() {
+          const key = 'spw-last-name';
+          let lastName = null;
+          try { lastName = localStorage.getItem(key); } catch (e) {}
+
+          let pool = this.config.names;
+          if (lastName && pool.length > 1) {
+            pool = pool.filter(n => n !== lastName);
+          }
+
+          const name = pool[Math.floor(Math.random() * pool.length)];
+          try { localStorage.setItem(key, name); } catch (e) {}
+          return name;
+        }
+
+        getRandomTime() {
+          const t = Math.floor(Math.random() * 26) + 5;
+          return `${t} min${t === 1 ? '' : 's'}`;
+        }
+
+        show() {
+          if (this.isDestroyed) return;
+
+          const name = this.getRandomName();
+          const city = this.getCityFromCookie() || 'your city';
+          const time = this.getRandomTime();
+
+          this.nameElement.textContent = name;
+          this.cityElement.textContent = city;
+          this.timeElement.textContent = time;
+
+          this.widget.classList.remove('spw-hiding');
+          this.widget.classList.add('spw-show');
+          
+          this.setTimeout(() => this.hide(), this.config.displayDuration);
+        }
+
+        hide() {
+          if (this.isDestroyed) return;
+          
+          this.widget.classList.remove('spw-show');
+          this.widget.classList.add('spw-hiding');
+          
+          this.setTimeout(() => {
+            if (!this.isPaused && !this.isDestroyed) this.scheduleNext();
+          }, this.config.hideDuration);
+        }
+
+        scheduleNext() {
+          if (this.isDestroyed || this.isPaused) return;
+          this.setTimeout(() => {
+            if (!this.isDestroyed && !this.isPaused) this.show();
+          }, this.config.cyclePause);
+        }
+
+        startCycle() {
+          if (this.isDestroyed) return;
+          this.setTimeout(() => { if (!this.isDestroyed) this.show(); }, 2000);
+        }
+
+        pauseCycle() { this.isPaused = true; }
+
+        resumeCycle() {
+          if (this.isDestroyed) return;
+          this.isPaused = false;
+          if (!this.widget.classList.contains('spw-show')) this.scheduleNext();
+        }
+
+        setTimeout(callback, delay) {
+          const id = setTimeout(() => {
+            this.timeoutIds.delete(id);
+            if (!this.isDestroyed) callback();
+          }, delay);
+          this.timeoutIds.add(id);
+          return id;
+        }
+
+        destroy() {
+          this.isDestroyed = true;
+          this.isPaused = true;
+          this.timeoutIds.forEach(id => clearTimeout(id));
+          this.timeoutIds.clear();
+          
+          if (this.container?.parentNode) {
+            try { this.container.parentNode.removeChild(this.container); } catch (e) {}
+          }
+        }
+      }
+
+      // Initialize
+      function safeInit() {
+        let widget = null;
+        try {
+          widget = new SocialProofWidget({
+            displayDuration: 5000,
+            hideDuration: 400,
+            cyclePause: 5000
+          });
+
+          window.destroySocialProofWidget = () => {
+            if (widget) {
+              widget.destroy();
+              widget = null;
+            }
+          };
+        } catch (err) {
+          console.warn('SocialProofWidget init failed', err);
+        }
+
+        window.addEventListener('beforeunload', () => {
+          if (widget) widget.destroy();
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', safeInit);
+      } else {
+        safeInit();
+      }
+    })();
+  </script>
+</body>
+</html>
